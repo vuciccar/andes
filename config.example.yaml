@@ -1,0 +1,121 @@
+topic:
+  name: "Suspected hantavirus outbreak linked to MV Hondius Atlantic cruise"
+  primary_url: "https://www.bbc.co.uk/news/articles/cy0294829ndo"
+
+# Search terms tuned for this event. Add/remove terms as the official investigation clarifies the ship, route, virus species, or exposure site.
+queries:
+  - '"MV Hondius" hantavirus'
+  - '"Hondius" "hantavirus" "World Health Organization"'
+  - '"hantavirus" "cruise ship" "Atlantic"'
+  - '"Oceanwide Expeditions" hantavirus'
+  - '"hantavirus" "Cape Verde" "South Africa" "Argentina"'
+  - '"hantavirus" "Saint Helena" "Ascension Island"'
+
+scientific_queries:
+  - 'hantavirus AND cruise ship'
+  - 'hantavirus pulmonary syndrome AND Andes virus AND person-to-person'
+  - 'Andes virus AND outbreak AND Argentina'
+  - 'hantavirus AND rodent excreta AND transmission'
+  - 'hantavirus AND travel-associated infection'
+
+# Direct pages to watch for changes. Add official statements as they appear.
+monitored_pages:
+  - url: "https://www.bbc.co.uk/news/articles/cy0294829ndo"
+    source: "BBC"
+    type: "news"
+  - url: "https://www.who.int/emergencies/outbreak-toolkit/disease-outbreak-toolboxes/hantavirus-outbreak-toolbox"
+    source: "WHO"
+    type: "official"
+  - url: "https://www.cdc.gov/hantavirus/about/index.html"
+    source: "CDC"
+    type: "official"
+  - url: "https://www.ecdc.europa.eu/en/hantavirus-infection/facts"
+    source: "ECDC"
+    type: "official"
+  - url: "https://www.gov.uk/guidance/andes-hantavirus-epidemiology-outbreaks-and-guidance"
+    source: "UKHSA/GOV.UK"
+    type: "official"
+  - url: "https://oceanwide-expeditions.com/"
+    source: "Oceanwide Expeditions"
+    type: "primary"
+
+rss_feeds:
+  # WHO news RSS and CDC RSS can change over time; keep as auxiliary signals.
+  - url: "https://www.who.int/rss-feeds/news-english.xml"
+    type: "official"
+  - url: "https://tools.cdc.gov/api/v2/resources/media/403372.rss"
+    type: "official"
+
+news_search:
+  use_google_news_rss: true
+  use_gdelt: true
+  language: "en-GB"
+  region: "GB"
+  timespan: "7d"
+  max_records_per_query: 25
+
+scientific_search:
+  use_europe_pmc: true
+  use_pubmed: true
+  page_size: 20
+
+# Domains are used for scoring, not blind trust. The synthesis still lists sources so you can inspect them.
+trusted_domains:
+  health_agencies:
+    - who.int
+    - cdc.gov
+    - ecdc.europa.eu
+    - gov.uk
+    - nicd.ac.za
+    - health.gov.za
+    - paho.org
+    - rivm.nl
+  scientific:
+    - pubmed.ncbi.nlm.nih.gov
+    - ncbi.nlm.nih.gov
+    - pmc.ncbi.nlm.nih.gov
+    - europepmc.org
+    - nejm.org
+    - thelancet.com
+    - nature.com
+    - science.org
+    - eurosurveillance.org
+    - medrxiv.org
+    - biorxiv.org
+  wire_news:
+    - reuters.com
+    - apnews.com
+  news:
+    - bbc.co.uk
+    - bbc.com
+    - sky.com
+    - theguardian.com
+    - aljazeera.com
+    - abc.net.au
+    - itv.com
+    - independent.co.uk
+    - ft.com
+
+relevance_signals:
+  - hantavirus
+  - hanta virus
+  - mv hondius
+  - hondius
+  - oceanwide expeditions
+  - cruise ship
+  - cape verde
+  - saint helena
+  - ascension island
+  - andes virus
+  - south africa
+  - argentina
+
+filters:
+  minimum_credibility: 2.8
+
+network:
+  total_timeout_seconds: 90
+  user_agent: "HantavirusNewsAgent/1.0 (+local monitoring script)"
+
+notifications:
+  subject: "Hantavirus / MV Hondius monitoring update"
